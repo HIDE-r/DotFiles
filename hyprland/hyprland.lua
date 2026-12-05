@@ -1,5 +1,5 @@
--- local terminal    = "wezterm start"
-local terminal    = "kitty"
+local terminal    = "wezterm start"
+-- local terminal    = "kitty"
 local fileManager = "nemo"
 
 ------------------
