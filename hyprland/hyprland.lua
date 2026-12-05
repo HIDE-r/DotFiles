@@ -1,4 +1,5 @@
-local terminal    = "wezterm start"
+-- local terminal    = "wezterm start"
+local terminal    = "kitty"
 local fileManager = "nemo"
 
 ------------------
@@ -180,8 +181,8 @@ hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.window.close())
 hl.bind(mainMod .. " + Q", hl.dsp.exit())
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({mode = "maximized"}))
-hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({mode = "maximized"}))
+hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen())
 
 hl.bind(mainMod .. " + SHIFT + Space", hl.dsp.window.float())
 -- pins a window , floating only
@@ -249,20 +250,14 @@ hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
 
+-- Disable Hyprland shortcuts while controlling a remote desktop.
+-- Ctrl + Right Alt toggles passthrough on and off.
 hl.bind("CTRL + ALT_R", hl.dsp.submap("passthrough"))
--- Start a submap called "resize".
 hl.define_submap("passthrough", function()
-    -- Use `reset` to go back to the global submap
-    hl.bind("escape", hl.dsp.submap("reset"))
-
+	hl.bind("CTRL + ALT_R", hl.dsp.submap("reset"))
+	-- Emergency fallback in case the toggle chord is unavailable.
+	hl.bind("CTRL + SHIFT + Escape", hl.dsp.submap("reset"))
 end)
-
--- Keybinds further down will be global again...
--- Passthrough key to remote desktop
--- bind = CTRL , Alt_R, submap, passthrough
--- submap = passthrough
--- bind = CTRL , Alt_R, submap, reset
--- submap = reset
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
