@@ -116,7 +116,7 @@ zinit light-mode for \
 # Note: 新的shell中需要先回车一下同步最新的history
 # zinit snippet https://${ZINIT_RAW_GITHUB}/kutsan/zsh-system-clipboard/master/zsh-system-clipboard.zsh
 
-cat /proc/$PPID/comm | grep wezterm >/dev/null 2>&1 && ZSH_TMUX_AUTOSTART=true
+cat /proc/$PPID/comm | grep -e wezterm -e kitty >/dev/null 2>&1 && ZSH_TMUX_AUTOSTART=true
 
 ZSH_TMUX_AUTOCONNECT=false
 ZSH_TMUX_DEFAULT_SESSION_NAME=$(get_next_tmux_session_number)
@@ -576,13 +576,13 @@ bindkey -M viins '^Y'  yank
 bindkey -M viins '^[.' insert-last-word
 
 # # 清理 zinit 残留的悬空补全链接，避免 compinit 报错并拖慢启动。
-# if [[ -d "${HOME}/.local/share/zinit/completions" ]]; then
-#   typeset _zinit_completion
-#   for _zinit_completion in "${HOME}"/.local/share/zinit/completions/*(N@); do
-#     [[ -e "${_zinit_completion}" ]] || command rm -f -- "${_zinit_completion}"
-#   done
-#   unset _zinit_completion
-# fi
+if [[ -d "${HOME}/.local/share/zinit/completions" ]]; then
+  typeset _zinit_completion
+  for _zinit_completion in "${HOME}"/.local/share/zinit/completions/*(N@); do
+    [[ -e "${_zinit_completion}" ]] || command rm -f -- "${_zinit_completion}"
+  done
+  unset _zinit_completion
+fi
 
 # cd 的补全目录
 autoload -Uz compinit
